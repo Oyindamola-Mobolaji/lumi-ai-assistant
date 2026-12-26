@@ -5,8 +5,38 @@ from dotenv import load_dotenv
 from google import genai
 
 # Load API key
+# Load API key from local .env or Streamlit Cloud secrets
+# Load API key from local .env or Streamlit Cloud secrets
+# Load API key from local .env or Streamlit Cloud secrets
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
+
+try:
+    api_key = st.secrets.get("GEMINI_API_KEY", api_key)
+except (FileNotFoundError, KeyError):
+    pass
+
+if not api_key:
+    st.error("Gemini API key not found. Add GEMINI_API_KEY to your .env file or Streamlit secrets.")
+    st.stop()
+
+try:
+    api_key = st.secrets.get("GEMINI_API_KEY", api_key)
+except (FileNotFoundError, KeyError):
+    pass
+
+if not api_key:
+    st.error("Gemini API key not found. Add GEMINI_API_KEY to your .env file or Streamlit secrets.")
+    st.stop()
+
+try:
+    api_key = st.secrets.get("GEMINI_API_KEY", api_key)
+except (FileNotFoundError, KeyError):
+    pass
+
+if not api_key:
+    st.error("Gemini API key not found. Add GEMINI_API_KEY to your .env file or Streamlit secrets.")
+    st.stop()
 
 if not api_key:
     st.error("Gemini API key not found. Check your .env file.")
